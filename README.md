@@ -50,7 +50,7 @@ dans `src/data_business.py` avec des photos de chantiers de serrurerie du Var (d
 
 ## Cookies
 
-Bandeau « Tout accepter / Tout refuser / Personnaliser » relié au Google Consent Mode v2
+Bandeau « Accepter / Refuser / Personnaliser » relié au Google Consent Mode v2 (sur mobile : bandeau compact ancré tout en bas)
 (refus par défaut, choix conservé 6 mois). Code : `src/assets/main.js` et la fonction `head()` de `src/build.py`.
 
 ## Fichiers SEO / IA

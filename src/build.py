@@ -182,17 +182,9 @@ LOGO_SVG = '<svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><circl
 
 # ---------------------------------------------------------------- données structurées
 def business_schema():
-    area = [{"@type": "City", "name": c["name"], "postalCode": c["cp"]} for c in CITIES]
-    area.append({"@type": "AdministrativeArea", "name": "Var (83)"})
-    address = {
-        "@type": "PostalAddress",
-        "addressLocality": B.ADDRESS_CITY,
-        "postalCode": B.ADDRESS_CP,
-        "addressRegion": B.REGION,
-        "addressCountry": "FR",
-    }
-    if B.ADDRESS_STREET:
-        address["streetAddress"] = B.ADDRESS_STREET
+    # Entreprise sans local recevant du public, qui se déplace dans tout le département :
+    # pas d'adresse de rue ni de commune ni de coordonnées GPS, seulement la zone d'intervention (le Var).
+    address = {"@type": "PostalAddress", "addressRegion": "Var", "addressCountry": "FR"}
     data = {
         "@context": "https://schema.org",
         "@type": SCHEMA_TYPE,
@@ -209,8 +201,7 @@ def business_schema():
         "currenciesAccepted": "EUR",
         "foundingDate": str(B.SINCE),
         "address": address,
-        "geo": {"@type": "GeoCoordinates", "latitude": B.GEO[0], "longitude": B.GEO[1]},
-        "areaServed": area + [{"@type": "AdministrativeArea", "name": "Var (83)"}],
+        "areaServed": {"@type": "AdministrativeArea", "name": "Var (83)"},
         "openingHoursSpecification": [{
             "@type": "OpeningHoursSpecification",
             "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
@@ -322,9 +313,7 @@ def head(title, desc, path, schemas, og_type="website", noindex=False):
 <meta name="robots" content="{robots}">
 <link rel="canonical" href="{canonical}">
 {verif}<meta name="geo.region" content="FR-83">
-<meta name="geo.placename" content="{esc(B.BASE_CITY)}">
-<meta name="geo.position" content="{B.GEO[0]};{B.GEO[1]}">
-<meta name="ICBM" content="{B.GEO[0]}, {B.GEO[1]}">
+<meta name="geo.placename" content="Var">
 <meta property="og:type" content="{og_type}">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="{esc(B.NAME)}">
@@ -457,15 +446,15 @@ def footer(form_anchor="#devis"):
 
 <div class="consent" id="consent" role="dialog" aria-labelledby="consent-title">
   <h2 id="consent-title">Vos choix en matière de cookies</h2>
-  <p>Avec votre accord, j'utilise des cookies Google Ads pour mesurer l'efficacité de mes annonces. Le site fonctionne dans tous les cas. <a href="/politique-confidentialite/">En savoir plus</a></p>
+  <p>Avec votre accord, j'utilise des cookies Google Ads pour mesurer l'efficacité de mes annonces. <a href="/politique-confidentialite/">En savoir plus</a></p>
   <div class="consent-prefs" id="consent-prefs" hidden>
     <label class="toggle"><input type="checkbox" checked disabled><span><b>Cookies nécessaires</b> — mémorisation de votre choix. Toujours actifs.</span></label>
     <label class="toggle"><input type="checkbox" id="c-ads"><span><b>Mesure publicitaire (Google Ads)</b> — savoir quelles annonces génèrent des appels et des demandes de devis.</span></label>
     <label class="toggle"><input type="checkbox" id="c-perso"><span><b>Personnalisation des annonces</b> — vous montrer des annonces adaptées sur les services Google.</span></label>
   </div>
   <div class="row">
-    <button type="button" class="btn btn-purple" data-consent="granted">Tout accepter</button>
-    <button type="button" class="btn btn-purple" data-consent="denied">Tout refuser</button>
+    <button type="button" class="btn btn-purple" data-consent="granted">Accepter</button>
+    <button type="button" class="btn btn-purple" data-consent="denied">Refuser</button>
     <button type="button" class="btn btn-outline" data-consent="custom" id="consent-custom">Personnaliser</button>
   </div>
 </div>
@@ -1984,7 +1973,7 @@ def build_llms():
              "Informations clés :",
              "- Téléphone (24h/24, 7j/7) : %s" % B.PHONE,
              "- E-mail : %s" % B.EMAIL,
-             "- Base : %s (%s), %s" % (B.BASE_CITY, B.BASE_CP, B.DEPARTEMENT),
+             "- Zone d'intervention : tout le département du %s, à domicile (pas de local recevant du public)" % B.DEPARTEMENT,
              "- Expérience : artisan depuis %d" % B.SINCE,
              "- Tarifs TTC en journée : " + prices_summary() + ". Diagnostic téléphonique et devis gratuits. " + majorations_sentence(),
              "- Tarifs selon l'heure d'intervention (heure de Paris) : " + " ; ".join("%s %s : %s" % (label.lower(), rate_hours(pid), ", ".join("%s %s" % (sv["short"], rate_price(sv["price_min"], coef)) for sv in SERVICES if sv["price_min"] and sv.get("rate_card") is not False)) for pid, label, coef in B.RATE_PERIODS) + " (prix TTC à partir de). Dimanches et jours fériés : tarif de nuit. Déplacement : " + deplacement_txt() + "." + (" Main-d'œuvre : %s TTC de l'heure." % eur(B.TAUX_HORAIRE) if B.TAUX_HORAIRE else ""),

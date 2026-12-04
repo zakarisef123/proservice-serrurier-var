@@ -820,3 +820,25 @@ section.ins-top .sec-head{margin-bottom:22px;}
 .svc-tip{font-family:'Caveat', cursive; font-size:21px; line-height:1.15; color:var(--orange-700); margin:2px 0 0;}
 .svc-reassure{font-size:12.5px; color:var(--gray-600); text-align:center; margin:-2px 0 0;}
 @media (max-width: 560px){ .svc-actions{grid-template-columns:1fr;} .svc-actions .btn{padding:14px 12px; font-size:15px;} }
+
+/* ---------- Mobile : bandeau cookies compact tout en bas + numéro visible dès l'arrivée ---------- */
+@media (max-width: 980px){
+  /* Bandeau ancré en bas, pleine largeur, au plus bas possible : ne recouvre plus le gros bouton d'appel du héros.
+     Il passe par-dessus la barre « Appeler / Devis » le temps du choix, puis celle-ci réapparaît. */
+  .consent{left:0; right:0; bottom:0; width:100%; max-width:none; max-height:80vh; border-radius:14px 14px 0 0; border-width:1px 0 0;
+    padding:10px 12px calc(10px + env(safe-area-inset-bottom)); font-size:12.5px; line-height:1.35;
+    box-shadow:0 -10px 28px -14px rgba(0,0,0,0.45);}
+  .consent h2{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
+  .consent p{margin-bottom:8px;}
+  .consent .row{flex-wrap:nowrap; gap:8px;}
+  .consent .btn{flex:1 1 0; min-width:0; padding:8px 6px; font-size:13px; line-height:1.15;}
+  .consent-prefs{gap:8px; margin-bottom:10px;}
+}
+@media (max-width: 560px){
+  /* Héros d'accueil plus ramassé : le bouton « 06 75 93 19 04 » remonte dans le premier écran. */
+  section.hero{padding-top:0;}
+  .hero.hero-split .hero-inner{padding-top:22px;}
+  .hero .avail-badge{margin-bottom:16px;}
+  .hero h1{margin-bottom:12px;}
+  .hero .lead{margin-bottom:22px;}
+}

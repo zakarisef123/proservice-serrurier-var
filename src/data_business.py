@@ -40,6 +40,8 @@ BASE_CP = "83550"
 REGION = "Provence-Alpes-Côte d'Azur"
 DEPARTEMENT = "Var (83)"
 GEO = (43.4272, 6.4319)  # Vidauban
+# BASE_CITY, BASE_CP et GEO ne sont plus publiés dans le code des pages (JSON-LD, balises geo, llms.txt) :
+# l'entreprise n'a pas de local et intervient dans tout le Var (zone déclarée : « Var (83) »).
 SINCE = 2013
 YEARS = "12+"
 
@@ -50,7 +52,13 @@ GTM_ID = "GTM-5J8RCV4Q"
 # Libellés de conversion complets (« AW-…/LIBELLÉ »). Vide = aucune conversion envoyée.
 # Créer de préférence des actions dédiées « Serrurier » dans le compte AW-18380568336.
 # Conversions envoyées par Google Tag Manager (GTM_ID ci-dessous) : laisser vides.
-CONV_CALL = ""   # clic sur un numéro (conversion secondaire)
+# Vérifié le 03/12/2026 : le conteneur GTM-5J8RCV4Q publié envoie bien, sur les événements du site,
+#   clic_appel       -> AW-18380568336/_IXNCK7NmbwdEJDuxLxE
+#   envoi_formulaire -> AW-18380568336/KtuMCKjNmbwdEJDuxLxE
+# (avec ou sans accord cookies ; sans accord, Google ne reçoit qu'un signal anonyme, sans cookie).
+# Renseigner les mêmes libellés ici ferait compter chaque appel DEUX fois : à ne faire qu'en retirant
+# les balises correspondantes de GTM.
+CONV_CALL = ""   # clic sur un numéro
 CONV_FORM = ""   # formulaire envoyé (page /merci/)
 # Appels depuis le site (numéro de transfert Google, durée minimale 60 s) : libellé de l'action
 # « Appels vers un numéro de téléphone sur votre site Web », ex. "AW-18380568336/AbCdEf".
